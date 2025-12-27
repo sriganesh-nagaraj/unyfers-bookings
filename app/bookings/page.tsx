@@ -2,9 +2,9 @@
 
 import getStripe from '@/app/lib/stripe-client'
 import { useSearchParams } from 'next/navigation'
-import { useEffect } from 'react'
+import { useEffect, Suspense } from 'react'
 
-export default function StripePayButton() {
+function StripePayButtonContent() {
   const searchParams = useSearchParams()
   const checkoutSessionId = searchParams.get('cId')
 
@@ -23,5 +23,17 @@ export default function StripePayButton() {
     <div className="flex h-svh items-center justify-center">
       <p>Loading...</p>
     </div>
+  )
+}
+
+export default function StripePayButton() {
+  return (
+    <Suspense fallback={
+      <div className="flex h-svh items-center justify-center">
+        <p>Loading...</p>
+      </div>
+    }>
+      <StripePayButtonContent />
+    </Suspense>
   )
 }
